@@ -208,11 +208,11 @@
         in the presence of new values when they are defined.
       </t>
       <t>
-        If and when encrypted transports are common on the DNS resolver
-        to authoritative server path, middleboxes will have less
-        capability to interfere with DNS traffic. Greasing would still
-        however continue to be useful for identifying deficient DNS
-        proxies, load balancers, authoritative servers, etc.
+        If and when encrypted transports become more common for DNS traffic,
+        middleboxes will have less capability to interfere. Greasing
+        would still however continue to be useful for identifying
+        deficient DNS proxies, load balancers, resolvers, authoritative
+        servers, etc.
       </t>
       <t>
         Note that <xref target="RFC6891">EDNS</xref>
@@ -249,9 +249,10 @@
     <section anchor="reserving" numbered="true" toc="default">
       <name>Randomized or Reserved code points</name>
       <t>
-        DNS resolver implementations are proposed to periodically
-        advertise unallocated code points at random in requests that
-        they send out.
+        DNS resolver implementations are proposed to periodically advertise
+        unallocated code points at random in outgoing DNS requests. This applies
+        to both stub resolvers sending DNS requests to other resolvers and to
+        resolvers sending DNS requests to authoritative servers.
       </t>
       <t>
         The choice between reserving a dedicated range of code points for
@@ -341,16 +342,14 @@
     <section anchor="sampling" numbered="true" toc="default">
       <name>Sampled Selection of Traffic</name>
       <t>
-        To avoid the overhead of needing to retry many queries in the
-        event of large scale intolerance of unallocated code points, only
-        a sampled fraction of DNS requests emitted by a resolver should
-        advertise unallocated code points. Many DNS resolvers are very
-        high transaction rate systems, so only a small sample size of
-        such DNS requests is sufficient to get a rough picture of
-        non-compliant servers, perhaps 1 in 1000 requests? Furthermore,
-        a community effort of aggregating and analysing the results of
-        failed queries from many DNS resolver operators can provide an
-        even more comprehensive view of the ecosystem.
+        To avoid the overhead of needing to retry many queries in the event of
+        large scale intolerance of unallocated code points, only a sampled
+        fraction of DNS requests emitted by a resolver should advertise
+        unallocated code points. Many recursive DNS resolvers are very high
+        transaction rate systems, so only a small sample size of such DNS
+        requests is sufficient to get a rough picture of non-compliant servers,
+        perhaps 1 in 1000 requests? Stub resolvers can likely use a higher
+        sample size.
       </t>
     </section>
 
@@ -363,8 +362,13 @@
         system.
       </t>
       <t>
+        Furthermore, a community effort of aggregating and analysing the results
+        of failed queries from many recursive DNS resolver operators can provide
+        an even more comprehensive view of the ecosystem.
+      </t>
+      <t>
         Additionally, the
-        <xref target="ERROR-RPT">DNS Error Reporting</xref> mechanism
+        <xref target="RFC9567">DNS Error Reporting</xref> mechanism
         could be employed to proactively notify operators that their
         authoritative DNS servers are deficient.
       </t>
@@ -376,11 +380,13 @@
         Work in-progress section .. Some topics to expand on:
       </t>
       <ul spacing="normal">
-        <li>Detailed expected behavior of DNS resolvers/clients.</li>
-        <li>Detailed expected behavior of DNS servers.</li>
+        <li>Detailed expected behavior of stub DNS resolvers.</li>
+        <li>Detailed expected behavior of recursive DNS resolvers.</li>
+        <li>Detailed expected behavior of authoritative DNS servers.</li>
+        <li>Detailed expected behavior of DNS middleboxes.</li>
         <li>Detection of errors.</li>
         <li>Fallback behavior (or not).</li>
-        <li>Settings: nameservers should be shipped with a default
+        <li>Settings: implementations should be shipped with a default
             end-of-test date to prevent tests from interfering with
             future code point assignments.</li>
         <li>Testing should be multi-factored.</li>
@@ -472,20 +478,12 @@
         <xi:include href="https://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.7871.xml"/>
         <xi:include href="https://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.7873.xml"/>
         <xi:include href="https://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.8701.xml"/>
+        <xi:include href="https://xml2rfc.tools.ietf.org/public/rfc/bibxml/reference.RFC.9567.xml"/>
         <reference anchor="GREASING"
                  target="https://datatracker.ietf.org/doc/html/draft-edm-protocol-greasing">
           <front>
             <title>Maintaining Protocols Using Grease and Variability</title>
             <author fullname="Lucas Pardue" initials="L" surname="Pardue" />
-            <date />
-          </front>
-      </reference>
-        <reference anchor="ERROR-RPT"
-                 target="https://datatracker.ietf.org/doc/html/draft-ietf-dnsop-dns-error-reporting">
-          <front>
-            <title>DNS Error Reporting</title>
-            <author fullname="Roy Arends" initials="R" surname="Arends" />
-            <author fullname="Matt Larson" initials="M" surname="Larson" />
             <date />
           </front>
       </reference>
